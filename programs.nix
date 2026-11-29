@@ -1,6 +1,12 @@
 { config, inputs, pkgs, ... }:
 {
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs.config = {
+        allowUnfree = true;
+        permittedInsecurePackages = [
+            # "ventoy-1.1.18"
+        ];
+    };
+
     nixpkgs.overlays = [
         (final: prev: {
             unstable = import inputs.nixpkgs-unstable {

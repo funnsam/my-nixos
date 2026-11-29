@@ -38,28 +38,23 @@
     };
 
     home.packages = with pkgs; [
-        # compositor stuff
+        # --- compositor stuff
         bibata-cursors
         hyprpaper
+        ghostty
 
-        # status bar stuff
+        # --- status bar stuff
         dunst
         waybar
         playerctl
 
-        # utils used in hotkeys
+        # --- stuff for hotkeys
         grim
         wl-clipboard
-
-        # useful stuff triggered by hotkeys
-        ghostty
         hyprpicker
         nemo
 
-        # ui config stuff
-        fluent-gtk-theme
-
-        # gui apps
+        # --- gui apps
         chromium
         discord
         inkscape
@@ -68,19 +63,21 @@
         gimp
         gparted
 
-        # games
+        # --- games
         ckan
         unstable.openttd-jgrpp
         unstable.osu-lazer-bin
         prismlauncher
 
-        # hw dev
+        # --- hw dev
         freecad
         kicad
 
-        # sw dev
-        # android-studio
-        # android-tools
+        # --- sw dev
+        android-studio
+        android-tools
         jetbrains.idea
+
+        # ventoy-full
     ];
 }

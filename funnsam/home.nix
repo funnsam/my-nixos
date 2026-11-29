@@ -15,12 +15,20 @@ in {
 
     gtk = {
         enable = true;
-        theme.package = pkgs.fluent-gtk-theme;
-        theme.name = "Fluent-Dark";
+        theme = {
+            name = "Fluent-Dark";
+            package = pkgs.fluent-gtk-theme;
+        };
+        iconTheme = {
+            name = "Fluent";
+            package = pkgs.fluent-icon-theme;
+        };
+        colorScheme = "dark";
     };
     qt = {
         enable = true;
-        style.name = "Fusion";
+        style.name = "adwaita-dark";
+        platformTheme.name = "gtk3";
     };
 
     xdg.portal = {
@@ -71,5 +79,5 @@ in {
     # You should not change this value, even if you update Home Manager. If you do
     # want to update the value, then make sure to first check the Home Manager
     # release notes.
-    home.stateVersion = "26.05"; # Please read the comment before changing.
+    home.stateVersion = "26.11"; # Please read the comment before changing.
 }

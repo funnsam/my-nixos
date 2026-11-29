@@ -52,6 +52,7 @@
         grim
         wl-clipboard
         hyprpicker
+        hyprprop
         nemo
 
         # --- gui apps

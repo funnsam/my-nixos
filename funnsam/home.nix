@@ -55,6 +55,7 @@ in {
         ".config/waybar/fcitx5.sh".source           = dotfiles/waybar/fcitx5.sh;
     };
 
+    services.hyprpolkitagent.enable = true;
     # systemd.user.services.open-link = {
     #     Unit = {
     #         Description = "Open Link server service";

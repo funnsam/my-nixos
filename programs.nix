@@ -33,6 +33,10 @@
 
         virt-manager.enable = true;
     };
+    security.polkit = {
+        enable = true;
+        enablePkexecWrapper = true;
+    };
 
     environment.systemPackages = with pkgs; [
         # important stuff

@@ -47,6 +47,7 @@
         jq
         ripgrep
         tinyxxd
+        unzip
         wget
 
         # tui utils

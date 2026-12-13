@@ -78,7 +78,9 @@
         android-studio
         android-tools
         jetbrains.idea
+        godot
 
         # ventoy-full
+        wireguard-tools
     ];
 }

@@ -31,15 +31,6 @@ in {
         platformTheme.name = "gtk3";
     };
 
-    xdg.portal = {
-        enable = true;
-        extraPortals = with pkgs; [
-            xdg-desktop-portal-hyprland
-            xdg-desktop-portal-gtk
-        ];
-        config.common.default = [ "hyprland" "gtk" ];
-    };
-
     home.file = {
         ".tmux.conf".source                         = dotfiles/tmux.conf;
         ".config/dunst/dunstrc".source              = dotfiles/dunstrc;

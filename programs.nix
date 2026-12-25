@@ -1,4 +1,4 @@
-{ config, inputs, pkgs, ... }:
+{ config, inputs, pkgs, system, ... }:
 {
     nixpkgs.config = {
         allowUnfree = true;
@@ -7,6 +7,7 @@
         ];
     };
 
+    # unstable packages
     nixpkgs.overlays = [
         (final: prev: {
             unstable = import inputs.nixpkgs-unstable {
@@ -16,13 +17,22 @@
         })
     ];
 
+    environment.sessionVariables = {
+        EDITOR = "nvim";
+        NIXOS_OZONE_WL = "1";
+        QT_QPA_PLATFORMTHEME = "qt6ct";
+    };
+
     programs = {
         zsh.enable = true;
 
-        hyprland.enable = true;
-        hyprland.xwayland.enable = true;
+        hyprland = {
+            enable = true;
+            xwayland.enable = true;
+        };
 
         steam.enable = true;
+        gamemode.enable = true;
 
         nix-ld = {
             enable = true;
@@ -32,36 +42,84 @@
         };
 
         virt-manager.enable = true;
-    };
-    security.polkit = {
-        enable = true;
-        enablePkexecWrapper = true;
+
+        direnv = {
+            enable = true;
+            nix-direnv.enable = true;
+        };
+        obs-studio = {
+            enable = true;
+            plugins = with pkgs.obs-studio-plugins; [
+                wlrobs
+            ];
+        };
     };
 
     environment.systemPackages = with pkgs; [
-        # important stuff
+        # --- important stuff
         mesa
 
-        # cli utils
+        # --- compositor stuff
+        bibata-cursors
+        hyprpaper
+        hyprpicker
+        hyprprop
+        # hyprscreenshot
+        (unstable.callPackage ./programs/hyprscreenshot.nix {})
+        tofi
+
+        # --- status bar stuff
+        dunst
+        playerctl
+        waybar
+
+        # --- cli
         fastfetch
         jq
         ripgrep
         tinyxxd
         unzip
         wget
+        wireguard-tools
+        wl-clipboard
 
-        # tui utils
+        # --- tui
         htop
         neovim
         tmux
 
-        # gui apps
+        # --- gui
+        discord
+        featherpad
+        feh
+        ghostty
+        gimp
+        gparted
+        inkscape
+        nemo
+
+        # --- browsers
+        chromium
         firefox
 
-        # sw dev
-        git
+        # --- games
+        ckan
+        prismlauncher
+        unstable.openttd-jgrpp
+        unstable.osu-lazer-bin
+
+        # --- hw dev
+        freecad
+        kicad
+
+        # --- sw dev
+        android-studio
+        android-tools
         gcc
+        git
         gnumake
+        godot
+        jetbrains.idea
         lldb
         python3
     ];
@@ -74,13 +132,6 @@
         nerd-fonts.fira-code
     ];
 
-    virtualisation.libvirtd = {
-        enable = true;
-        qemu = {
-            swtpm.enable = true;
-        };
-    };
-
     xdg.portal = {
         enable = true;
         extraPortals = with pkgs; [
@@ -90,8 +141,14 @@
         config.common.default = [ "hyprland" "gtk" ];
     };
 
-    environment.sessionVariables = {
-        NIXOS_OZONE_WL = "1";
-        QT_QPA_PLATFORMTHEME = "qt6ct";
+    security.polkit = {
+        enable = true;
+        enablePkexecWrapper = true;
+    };
+    virtualisation.libvirtd = {
+        enable = true;
+        qemu = {
+            swtpm.enable = true;
+        };
     };
 }

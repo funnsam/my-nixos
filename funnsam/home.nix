@@ -47,22 +47,6 @@ in {
     };
 
     services.hyprpolkitagent.enable = true;
-    # systemd.user.services.open-link = {
-    #     Unit = {
-    #         Description = "Open Link server service";
-    #         After = [ "network-online.target" ];
-    #         Wants = [ "network-online.target" ];
-    #     };
-    #     Service = {
-    #         ExecStart = "${pkgs.writeShellScriptBin "run-service" ''
-    #             exec ${pkgs.nix}/bin/nix run github:funnsam/openlink
-    #         ''}/bin/run-service";
-    #         Restart = "on-failure";
-    #     };
-    #     Install = {
-    #         WantedBy = [ "default.target" ];
-    #     };
-    # };
 
     # This value determines the Home Manager release that your configuration is
     # compatible with. This helps avoid breakage when a new Home Manager release

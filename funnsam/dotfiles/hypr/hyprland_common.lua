@@ -22,8 +22,7 @@ local function bindControls()
 
     -- hyprland control
     hl.bind(mainMod .. " + SHIFT + E",  hl.dsp.exit())
-    hl.bind(mainMod .. " + SHIFT + T",  hl.dsp.exec_cmd("grim - | wl-copy"))
-    hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd("grim -g \"$(hyprctl activewindow -j | jq -r \'\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"\')\" - | wl-copy"))
+    hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd("hyprscreenshot"))
     hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd("hyprpicker -a"))
     hl.bind(mainMod .. " + SHIFT + P",  hl.dsp.exec_cmd("hyprprop | wl-copy"))
 
@@ -76,13 +75,6 @@ function M.setup(fancy)
         output   = "",
         mode     = "preferred",
         position = "auto",
-        scale    = "1",
-    })
-    hl.monitor({
-        output   = "HDMI-A-2",
-        mode     = "1920x1080@60",
-        position = "0x0",
-        scale    = "1",
     })
 
     -- https://github.com/ful1e5/Bibata_Cursor
